@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Scan - تطبيق التسوق الذكي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- رأس التطبيق -->
+        <div class="app-header">
+            <i class="fas fa-bars" id="menu-btn"></i>
+            <h1 id="screen-title">Self Scan</h1>
+            <div class="header-actions">
+                <i class="fas fa-bell" id="notifications-btn"></i>
+                <i class="fas fa-user" id="profile-btn"></i>
+            </div>
+        </div>
+
+        <!-- الشاشات -->
+        <!-- شاشة الترحيب -->
+        <div class="screen active" id="splash-screen">
+            <div class="screen-content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80%;">
+                <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <h1 style="text-align: center; margin-bottom: 30px;">Self Scan</h1>
+                <p style="text-align: center; margin-bottom: 30px; color: var(--text-light);">تطبيق التسوق الذكي</p>
+                <button class="btn" id="start-btn">ابدأ التسوق</button>
+            </div>
+        </div>
+
+        <!-- شاشة تسجيل الدخول -->
+        <div class="screen" id="login-screen">
+            <div class="screen-content">
+                <h2 style="text-align: center; margin-bottom: 30px;">تسجيل الدخول</h2>
+                
+                <button class="btn btn-secondary" id="google-login">
+                    <i class="fab fa-google" style="margin-left: 10px;"></i>
+                    تسجيل الدخول بحساب Google
+                </button>
+                
+                <div style="text-align: center; margin: 20px 0; color: var(--text-light);">أو</div>
+                
+                <div class="input-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" placeholder="أدخل رقم الهاتف">
+                </div>
+                
+                <button class="btn" id="login-btn">تسجيل الدخول</button>
+                
+                <p style="text-align: center; margin-top: 20px; color: var(--text-light);">
+                    بمتابعتك أنت توافق على <a href="#" style="color: var(--primary-color);">شروط الخدمة</a> و <a href="#" style="color: var(--primary-color);">سياسة الخصوصية</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- الشاشة الرئيسية -->
+        <div class="screen" id="home-screen">
+            <div class="screen-content">
+                <!-- شريط البحث -->
+                <div class="search-bar">
+                    <input type="text" placeholder="ابحث عن منتج...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- الأقسام السريعة -->
+                <h3 style="margin-bottom: 15px;">الأقسام</h3>
+                <div class="categories-list" id="home-categories">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </div>
+                
+                <!-- العروض -->
+                <h3 style="margin: 25px 0 15px;">العروض الحالية</h3>
+                <div class="offers-container">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </div>
+                
+                <!-- المتاجر القريبة -->
+                <h3 style="margin: 25px 0 15px;">المتاجر القريبة</h3>
+                <div class="stores-container">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة الفئات -->
+        <div class="screen" id="categories-screen">
+            <div class="screen-content">
+                <h2 style="margin-bottom: 15px;">فئات المنتجات</h2>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="ابحث في الفئات...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="categories-list" id="categories-container">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة المنتجات -->
+        <div class="screen" id="products-screen">
+            <div class="screen-content">
+                <h2 id="category-name" style="margin-bottom: 15px;">المنتجات</h2>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="ابحث في المنتجات...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="filters">
+                    <button class="filter-btn active">الكل</button>
+                    <button class="filter-btn">الأكثر مبيعاً</button>
+                    <button class="filter-btn">السعر: من الأقل</button>
+                    <button class="filter-btn">السعر: من الأعلى</button>
+                </div>
+                
+                <div class="products-grid" id="products-container">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة تفاصيل المنتج -->
+        <div class="screen" id="product-detail-screen">
+            <div class="screen-content">
+                <div class="product-detail-image">
+                    <i class="fas fa-image" style="font-size: 3rem;"></i>
+                </div>
+                
+                <h2 class="product-detail-name" id="detail-product-name">اسم المنتج</h2>
+                <div class="product-detail-price" id="detail-product-price">السعر</div>
+                
+                <div class="product-meta">
+                    <span class="product-brand" id="detail-product-brand">العلامة التجارية</span>
+                    <span class="product-weight" id="detail-product-weight">الوزن</span>
+                </div>
+                
+                <p class="product-detail-description" id="detail-product-description">
+                    وصف المنتج سيكون هنا. هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة.
+                </p>
+                
+                <div class="nutrition-info" id="detail-nutrition">
+                    <!-- معلومات غذائية -->
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" id="add-to-cart-btn">
+                        <i class="fas fa-cart-plus" style="margin-left: 10px;"></i>
+                        أضف إلى السلة
+                    </button>
+                    <button class="btn btn-accent" id="buy-now-btn">
+                        <i class="fas fa-bolt" style="margin-left: 10px;"></i>
+                        اشتري الآن
+                    </button>
+                </div>
+                
+                <button class="btn btn-secondary" id="voice-read-btn" style="margin-top: 10px;">
+                    <i class="fas fa-volume-up" style="margin-left: 10px;"></i>
+                    اقرأ لي
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة السلة -->
+        <div class="screen" id="cart-screen">
+            <div class="screen-content">
+                <h2 style="margin-bottom: 15px;">سلة التسوق</h2>
+                
+                <div id="cart-items">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </div>
+                
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>المجموع الفرعي:</span>
+                        <span id="subtotal">0.00 جنيه</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>الضريبة:</span>
+                        <span id="tax">0.00 جنيه</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 1.1rem;">
+                        <span>المجموع الكلي:</span>
+                        <span id="total">0.00 جنيه</span>
+                    </div>
+                    
+                    <button class="btn" id="checkout-btn" style="margin-top: 15px;">إتمام الشراء</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة إدخال الكود -->
+        <div class="screen" id="code-screen">
+            <div class="screen-content">
+                <h2 style="text-align: center; margin-bottom: 20px;">أدخل كود الخصم</h2>
+                
+                <div class="card">
+                    <p style="text-align: center; margin-bottom: 15px; color: var(--text-light);">
+                        أدخل الكود A111 للحصول على خصم 10% على طلبك
+                    </p>
+                    
+                    <div class="input-group">
+                        <input type="text" id="discount-code" placeholder="أدخل الكود هنا" maxlength="4">
+                    </div>
+                    
+                    <button class="btn" id="apply-code-btn">تطبيق الكود</button>
+                    
+                    <div id="code-message" style="text-align: center; margin-top: 10px; display: none;"></div>
+                </div>
+                
+                <button class="btn btn-secondary" id="skip-code-btn">تخطي</button>
+            </div>
+        </div>
+
+        <!-- شاشة الدفع -->
+        <div class="screen" id="payment-screen">
+            <div class="screen-content">
+                <h2 style="margin-bottom: 15px;">طريقة الدفع</h2>
+                
+                <div class="order-summary">
+                    <h3>ملخص الطلب</h3>
+                    <div id="order-summary-items">
+                        <!-- سيتم ملؤها ديناميكيًا -->
+                    </div>
+                    <div class="order-total">
+                        <span>المجموع الكلي:</span>
+                        <span id="payment-total">0.00 جنيه</span>
+                    </div>
+                    <div id="discount-applied" style="display: none;">
+                        <span>الخصم:</span>
+                        <span id="discount-amount">0.00 جنيه</span>
+                    </div>
+                    <div class="final-total">
+                        <span>المبلغ المستحق:</span>
+                        <span id="final-amount">0.00 جنيه</span>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="wallet">
+                        <div class="payment-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <h4>المحفظة الإلكترونية</h4>
+                            <p>الرصيد: 150.00 جنيه</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="card">
+                        <div class="payment-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h4>البطاقة الإئتمانية</h4>
+                            <p>فيزا / ماستركارد</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="qr">
+                        <div class="payment-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div>
+                            <h4>الدفع بالQR</h4>
+                            <p>مسح الكود</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="nfc">
+                        <div class="payment-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div>
+                            <h4>الدفع بـNFC</h4>
+                            <p>لمس للدفع</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="confirm-payment" style="margin-top: 20px;">تأكيد الدفع</button>
+            </div>
+        </div>
+
+        <!-- شاشة التأكيد -->
+        <div class="screen" id="confirmation-screen">
+            <div class="screen-content">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                
+                <h2 style="text-align: center; margin-bottom: 15px;">تمت العملية بنجاح!</h2>
+                
+                <div class="confirmation-message">
+                    <p>تم الدفع بنجاح</p>
+                    <p>رقم الفاتورة: <strong>#12345</strong></p>
+                    <p>المبلغ: <strong id="confirmation-amount">0.00 جنيه</strong></p>
+                    <p>طريقة الدفع: <strong id="confirmation-method">المحفظة</strong></p>
+                </div>
+                
+                <button class="btn" id="back-to-home-btn">
+                    <i class="fas fa-home" style="margin-left: 10px;"></i>
+                    العودة للرئيسية
+                </button>
+                
+                <button class="btn btn-secondary" id="download-receipt">
+                    <i class="fas fa-download" style="margin-left: 10px;"></i>
+                    تحميل الإيصال
+                </button>
+                
+                <button class="btn btn-accent" id="share-receipt">
+                    <i class="fas fa-share" style="margin-left: 10px;"></i>
+                    مشاركة الإيصال
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة الملف الشخصي -->
+        <div class="screen" id="profile-screen">
+            <div class="screen-content">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; background-color: var(--primary-color); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 style="margin-top: 10px;" id="user-name">محمد أحمد</h2>
+                    <p style="color: var(--text-light);" id="user-email">mohamed@example.com</p>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">إعدادات الوصول</h3>
+                    
+                    <div class="accessibility-options">
+                        <div class="accessibility-option">
+                            <span>الوضع الصوتي</span>
+                            <label class="switch">
+                                <input type="checkbox" id="voice-mode">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="accessibility-option">
+                            <span>تباين عالي</span>
+                            <label class="switch">
+                                <input type="checkbox" id="high-contrast">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="accessibility-option">
+                            <span>نص كبير</span>
+                            <label class="switch">
+                                <input type="checkbox" id="large-text">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">الطلبات السابقة</h3>
+                    <div id="previous-orders">
+                        <!-- سيتم ملؤها ديناميكيًا -->
+                    </div>
+                </div>
+                
+                <button class="btn btn-accent" id="logout-btn">
+                    <i class="fas fa-sign-out-alt" style="margin-left: 10px;"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة التنقل السفلية -->
+        <div class="bottom-nav">
+            <div class="nav-item active" data-screen="home-screen">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item" data-screen="categories-screen">
+                <i class="fas fa-th-large"></i>
+                <span>الفئات</span>
+            </div>
+            <div class="nav-item" data-screen="cart-screen" id="cart-nav">
+                <i class="fas fa-shopping-cart"></i>
+                <span>السلة</span>
+                <span class="cart-count">0</span>
+            </div>
+            <div class="nav-item" id="offers-nav">
+                <i class="fas fa-tag"></i>
+                <span>العروض</span>
+            </div>
+            <div class="nav-item" data-screen="profile-screen">
+                <i class="fas fa-user"></i>
+                <span>حسابي</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
